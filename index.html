@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2457EF"><meta name="description" content="Yank — подработка в твоём городе. Находи задания рядом или публикуй свои.">
-<title>Yank — работа рядом</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>Yank — работа рядом</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.1.0">
 </head><body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -16,11 +16,11 @@
  </div>
  <div class="nav-group"><span class="nav-label">ЗАКАЗЧИКАМ</span>
  <button class="nav" data-action="publish"><i data-icon="plusbox"></i> Создать задание</button>
- <button class="nav" data-page="orders"><i data-icon="list"></i> Мои задания</button>
+ <button class="nav" data-page="orders"><i data-icon="list"></i> Мои задания <span class="nav-count alert-count" data-count="orders"></span></button>
  </div>
  <div class="nav-group"><span class="nav-label">ОБЩЕНИЕ</span>
- <button class="nav" data-page="chat"><i data-icon="message"></i> Сообщения <span class="nav-count" id="chatCount"></span></button>
- <button class="nav" data-page="notifications"><i data-icon="bell"></i> Уведомления</button>
+ <button class="nav" data-page="chat"><i data-icon="message"></i> Сообщения <span class="nav-count" id="chatCount" data-count="chat"></span></button>
+ <button class="nav" data-page="notifications"><i data-icon="bell"></i> Уведомления <span class="nav-count alert-count" data-count="notifications"></span></button>
  </div>
  <div class="sidebar-bottom">
  <div class="ready-box"><div class="ready-top"><i data-icon="bolt"></i><b>Готов работать</b><button id="readyToggle" class="switch" role="switch" aria-checked="false" aria-label="Готов работать"></button></div><p>Показывать срочные задания рядом</p></div>
@@ -31,22 +31,22 @@
 <div class="workspace">
 <header class="topbar"><a class="brand mobile-brand" href="#feed"><span class="brandmark">Y</span><strong>yank<span>.</span></strong></a><button class="mobile-city" data-action="city"><i data-icon="pin"></i><span id="mobileCity">Ижевск</span><i data-icon="chevron"></i></button>
  <div class="topsearch"><i data-icon="search"></i><input id="globalSearch" autocomplete="off" placeholder="Найти подработку, например «грузчик»" aria-label="Поиск заданий"><button class="keyboard" title="Поиск" data-action="focus-search">Ctrl K</button></div>
- <div class="top-actions"><button class="icon-btn bell-top" title="Уведомления" aria-label="Уведомления" data-page="notifications"><i data-icon="bell"></i></button><button class="btn plain login-btn" data-action="account" id="accountButton"><i data-icon="user"></i> Войти</button><button class="btn primary top-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button></div>
+ <div class="top-actions"><button class="icon-btn bell-top" title="Уведомления" aria-label="Уведомления" data-page="notifications"><i data-icon="bell"></i><span class="corner-count" data-count="notifications"></span></button><button class="btn plain login-btn" data-action="account" id="accountButton"><i data-icon="user"></i> Войти</button><button class="btn primary top-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button></div>
 </header>
 <main id="main">
 <section class="hero" id="hero">
  <div class="hero-copy"><div class="hero-kicker"><span class="hero-dot"></span> ПОДРАБОТКА В ТВОЁМ ГОРОДЕ</div><h1>Есть время?<br><span>Есть заработок.</span></h1><p>Выбирай работу рядом с домом. Сам решай, когда, где и сколько работать.</p><div class="hero-actions"><button class="btn hero-cta" data-action="browse"><i data-icon="search"></i> Найти подработку</button><button class="btn hero-secondary" data-action="publish"><i data-icon="plus"></i> Мне нужен помощник</button></div><div class="hero-proof"><span><i data-icon="check"></i> 0% комиссии</span><span><i data-icon="check"></i> Бесплатные отклики</span></div></div>
- <div class="hero-art"><div class="hero-ring ring1"></div><div class="hero-ring ring2"></div><div class="hero-ring ring3"></div><div class="hero-symbol">Y.</div><img id="mascot" src="mascot.png" alt="" onerror="this.style.display='none'"><div class="float-card float-top"><span class="float-icon" data-icon="bolt"></span><div><b>Дело есть!</b><small>Подработка поблизости</small></div></div><div class="float-card float-bottom"><span class="float-icon mint" data-icon="wallet"></span><div><b>+2 500 ₽</b><small>Твой заработок</small></div></div></div>
+ <div class="hero-art"><div class="hero-ring ring1"></div><div class="hero-ring ring2"></div><div class="hero-ring ring3"></div><div class="hero-symbol">Y.</div><img id="mascot" src="mascot.png" alt="" onerror="this.style.display='none'"><div class="float-card float-top"><span class="float-icon" data-icon="bolt"></span><div><b>Дело есть!</b><small>Подработка поблизости</small></div></div><div class="float-card float-bottom"><span class="float-icon mint" data-icon="wallet"></span><div><b>0% комиссии</b><small>Весь заработок — твой</small></div></div></div>
 </section>
 <section id="content"></section>
 <footer class="footer"><div><b>yank.</b> © 2026</div><span>Тестовая версия · Не размещайте реальные персональные данные</span><button data-page="help">Помощь</button></footer>
 </main>
 </div>
 </div>
-<nav class="mobile-nav"><button data-page="feed" class="active"><i data-icon="grid"></i><span>Задания</span></button><button data-page="map"><i data-icon="map"></i><span>Карта</span></button><button data-action="publish" class="mobile-create"><i data-icon="plus"></i><span>Создать</span></button><button data-page="chat"><i data-icon="message"></i><span>Чаты</span></button><button data-action="account"><i data-icon="user"></i><span>Профиль</span></button></nav>
+<nav class="mobile-nav"><button data-page="feed" class="active"><i data-icon="grid"></i><span>Задания</span></button><button data-page="map"><i data-icon="map"></i><span>Карта</span></button><button data-action="publish" class="mobile-create"><i data-icon="plus"></i><span>Создать</span></button><button data-page="chat"><i data-icon="message"></i><span class="corner-count" data-count="chat"></span><span>Чаты</span></button><button data-action="account"><i data-icon="user"></i><span class="corner-count" data-count="profile"></span><span>Профиль</span></button></nav>
 <dialog id="dialog" aria-modal="true"></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="supabase-vendor.js"></script>
 <script src="supabase-config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=1.1.0"></script>
 </body></html>
