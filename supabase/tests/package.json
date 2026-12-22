@@ -1,0 +1,1 @@
+{"name":"yank-db-test","private":true,"type":"module","scripts":{"test":"node smoke.mjs"},"devDependencies":{"@electric-sql/pglite":"0.6.3","@electric-sql/pglite-postgis":"0.3.3"}}
