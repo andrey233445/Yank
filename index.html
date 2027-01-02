@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Yank — подработка в твоём городе. Находи задания рядом или публикуй свои.">
-<title>Yank — работа рядом</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.5.0">
+<title>Yank — работа рядом</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.6.0">
 </head><body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -34,17 +34,17 @@
  <div class="top-actions"><button class="icon-btn bell-top" title="Уведомления" aria-label="Уведомления" data-page="notifications"><i data-icon="bell"></i><span class="corner-count" data-count="notifications"></span></button><button class="btn plain login-btn" data-action="account" id="accountButton"><i data-icon="user"></i> Войти</button><button class="btn primary top-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button></div>
 </header>
 <main id="main">
-<section class="hero" id="hero">
- <div class="hero-copy"><h1 id="welcomeTitle">Работа рядом.<br>Деньги за дело.</h1><p id="welcomeText">Найди подработку или размести задание бесплатно.</p><div class="hero-actions"><button class="btn hero-cta" data-action="browse"><i data-icon="search"></i> Найти работу</button><button class="btn hero-secondary" data-action="publish"><i data-icon="plus"></i> Создать задание</button></div></div>
- <div class="hero-art"><div class="hero-ring ring1"></div><div class="hero-ring ring2"></div><img id="mascot" src="mascot.png" alt="" onerror="this.style.display='none'"></div>
+<section id="hero" class="market-intro">
+ <div class="market-intro-copy"><h1>Найти работу</h1><p><span id="introCity">Ижевск</span> <span class="intro-separator">·</span> <span id="introCount">Загрузка заданий…</span></p></div>
+ <button class="btn primary intro-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button>
 </section>
 <section class="home-controls" id="homeControls" aria-label="Быстрые действия">
- <button class="availability-card" data-action="notify-settings"><span class="availability-icon" data-icon="bolt"></span><span class="availability-copy"><b id="availabilityTitle">Готов работать?</b><small id="availabilityText">Настрой поиск рядом</small></span><i data-icon="chevron"></i></button>
+ <button class="availability-card" data-action="notify-settings"><span class="availability-icon" data-icon="bolt"></span><span class="availability-copy"><b id="availabilityTitle">Готов работать?</b><small id="availabilityText">Настрой поиск рядом</small></span><span class="availability-state"><span class="status-dot"></span><span id="availabilityState">Не активен</span></span><i data-icon="chevron"></i></button>
  <button class="action-tile" data-page="responses"><i data-icon="briefcase"></i><span>Мои отклики</span><strong id="quickResponses">—</strong></button>
  <button class="action-tile" data-page="orders"><i data-icon="list"></i><span>Мои задания</span><strong id="quickOrders">—</strong></button>
 </section>
 <section id="content"></section>
-<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a href="#feed" class="brand"><span class="brandmark">Y</span><strong>yank<span>.</span></strong></a><p>Подработка и помощь рядом с домом.</p><div class="footer-city"><i data-icon="pin"></i> Ижевск и другие города</div></div><div class="footer-links"><h3>Исполнителям</h3><button data-page="feed">Найти работу</button><button data-page="map">Работа на карте</button><button data-help-topic="worker">Как откликнуться</button></div><div class="footer-links"><h3>Заказчикам</h3><button data-action="publish">Разместить задание</button><button data-page="orders">Мои задания</button><button data-help-topic="customer">Как выбрать исполнителя</button></div><div class="footer-links"><h3>Поддержка</h3><button data-page="help">Частые вопросы</button><button data-help-topic="safety">Безопасность и оплата</button><button data-action="reports-history">Мои жалобы</button><button data-help-topic="account">Аккаунт и уведомления</button></div></div><div class="footer-bottom"><span>© 2026 Yank</span><span>Тестовая версия · Не размещайте реальные персональные данные</span></div></footer>
+<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a href="#feed" class="brand"><span class="brandmark">Y</span><strong>yank<span>.</span></strong></a><p>Подработка и помощь рядом с домом.</p><div class="footer-city"><i data-icon="pin"></i> Ижевск и другие города</div></div><div class="footer-links"><h3>Исполнителям</h3><button data-page="feed">Найти работу</button><button data-page="map">Работа на карте</button><button data-help-topic="worker">Как откликнуться</button></div><div class="footer-links"><h3>Заказчикам</h3><button data-action="publish">Разместить задание</button><button data-page="orders">Мои задания</button><button data-help-topic="customer">Как выбрать исполнителя</button></div><div class="footer-links"><h3>Поддержка</h3><button data-page="help">Частые вопросы</button><button data-help-topic="safety">Безопасность и оплата</button><button data-action="reports-history">Мои жалобы</button><button data-help-topic="account">Аккаунт и уведомления</button></div></div><div class="footer-bottom"><span>© 2027 Yank</span><span>Тестовая версия · Не размещайте реальные персональные данные</span></div></footer>
 </main>
 </div>
 </div>
@@ -53,5 +53,5 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="supabase-vendor.js"></script>
 <script src="supabase-config.js"></script>
-<script src="push-config.js"></script><script src="map-config.js"></script><script src="map-yandex.js?v=1.5.0"></script><script src="app.js?v=1.5.0"></script>
+<script src="push-config.js"></script><script src="map-config.js"></script><script src="map-yandex.js?v=1.6.0"></script><script src="app.js?v=1.6.0"></script>
 </body></html>
