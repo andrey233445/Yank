@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Yank — подработка в твоём городе. Находи задания рядом или публикуй свои.">
-<title>Yank — работа рядом</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.6.0">
+<title>Yank — работа рядом</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.7.0">
 </head><body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -34,6 +34,18 @@
  <div class="top-actions"><button class="icon-btn bell-top" title="Уведомления" aria-label="Уведомления" data-page="notifications"><i data-icon="bell"></i><span class="corner-count" data-count="notifications"></span></button><button class="btn plain login-btn" data-action="account" id="accountButton"><i data-icon="user"></i> Войти</button><button class="btn primary top-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button></div>
 </header>
 <main id="main">
+<section class="home-map hide" id="homeMap" aria-label="Карта подработок">
+ <div class="home-map-surface">
+  <div class="map-canvas" id="mapCanvas">
+   <div id="mapTiles" class="map-tiles"></div><div id="mapPins" class="map-pins"></div><div id="mapGate" class="map-gate"></div>
+   <div class="map-controls"><button class="icon-btn" data-action="zoom-in" aria-label="Приблизить"><i data-icon="plus"></i></button><button class="icon-btn" data-action="zoom-out" aria-label="Отдалить"><i data-icon="minus"></i></button><button class="icon-btn" data-action="location" aria-label="Моё местоположение"><i data-icon="target"></i></button></div>
+   <div class="map-watermark" id="mapAttribution"></div>
+  </div>
+  <button class="map-list-jump" data-action="map-list"><i data-icon="list"></i> К заданиям</button>
+  <div class="home-map-top"><span class="map-city-pill"><i data-icon="pin"></i><b id="homeMapCity">Ижевск</b></span><button class="map-expand" id="mapExpand" data-page="map"><i data-icon="map"></i><span>На весь экран</span></button></div>
+ </div>
+ <div class="home-map-caption"><div><b id="homeMapCount">Загрузка заданий…</b><small id="homeMapDistance">От центра города · по прямой</small></div><div class="home-map-actions"><button data-action="location" aria-label="Моё местоположение"><i data-icon="target"></i> <span>Моё место</span></button><button id="hideMap" data-action="disable-map" class="hide">Скрыть карту</button></div></div>
+</section>
 <section id="hero" class="market-intro">
  <div class="market-intro-copy"><h1>Найти работу</h1><p><span id="introCity">Ижевск</span> <span class="intro-separator">·</span> <span id="introCount">Загрузка заданий…</span></p></div>
  <button class="btn primary intro-publish" data-action="publish"><i data-icon="plus"></i> Разместить задание</button>
@@ -53,5 +65,5 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="supabase-vendor.js"></script>
 <script src="supabase-config.js"></script>
-<script src="push-config.js"></script><script src="map-config.js"></script><script src="map-yandex.js?v=1.6.0"></script><script src="app.js?v=1.6.0"></script>
+<script src="push-config.js"></script><script src="map-config.js"></script><script src="map-yandex.js?v=1.7.0"></script><script src="app.js?v=1.7.0"></script>
 </body></html>
